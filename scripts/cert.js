@@ -15,7 +15,16 @@ const cmd = os.platform() === 'win32'
   ? (shortCommand) => shortCommand
   : memoize((shortCommand) => execSync(`which ${shortCommand}`).toString().trim());
 
-const nssdbPath = memoize(() => path.join(homedir(), '.pki', 'nssdb'));
+// The same choice as in Chromium's crypto/nss_util.cc: creating ~/.pki/nssdb
+// would make Chromium stop using an existing XDG database.
+const nssdbPath = memoize(() => {
+  const legacyPath = path.join(homedir(), '.pki', 'nssdb');
+  if (fs.statSync(legacyPath, { throwIfNoEntry: false })?.isDirectory()) {
+    return legacyPath;
+  }
+  const dataHome = process.env.XDG_DATA_HOME || path.join(homedir(), '.local', 'share');
+  return path.join(dataHome, 'pki', 'nssdb');
+});
 
 const fileExists = async (path) => {
   try {
