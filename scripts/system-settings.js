@@ -408,7 +408,16 @@ const setHideMenuBar = (hidden) => {
   return actual;
 };
 
-const getTestFontInstalled = () => fs.existsSync(testFontDestination());
+const getTestFontInstalled = () => {
+  const destination = testFontDestination();
+  if (!fs.existsSync(destination)) {
+    return false;
+  }
+  if (!fs.readFileSync(destination).equals(fs.readFileSync(testFontSource))) {
+    throw new Error(`${destination} is a different font. Move it away before running the settings tests.`);
+  }
+  return true;
+};
 
 const setTestFontInstalled = (installed) => {
   const destination = testFontDestination();
