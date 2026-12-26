@@ -914,12 +914,6 @@ const main = async () => {
       await DesktopBrowser.setGlobalProxyUsageEnabled(false);
       const preferredNetworkService = systemNetworkSettings.getPreferredNetworkService();
       originalDnsIps = systemNetworkSettings.getDNS(preferredNetworkService);
-      if (config.categories.includes('screenFingerprint')) {
-        saveOriginalScreenSize();
-      }
-      if (config.categories.includes('settingsFingerprint')) {
-        saveOriginalSettings();
-      }
       const activeVpnCount = await DesktopBrowser.countActiveVpns();
       if (activeVpnCount > 0) {
         console.log(`VPNs detected: ${activeVpnCount}. Please disable all VPNs.`);
@@ -936,6 +930,12 @@ const main = async () => {
       return;
     }
     if (!config.android && !config.ios) {
+      if (config.categories.includes('screenFingerprint')) {
+        saveOriginalScreenSize();
+      }
+      if (config.categories.includes('settingsFingerprint')) {
+        saveOriginalSettings();
+      }
       const preferredNetworkService = systemNetworkSettings.getPreferredNetworkService();
       originalProxies = systemNetworkSettings.getWebProxies(preferredNetworkService);
       systemNetworkSettings.setProxies(preferredNetworkService,
