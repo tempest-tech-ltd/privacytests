@@ -1,2 +1,5 @@
 # Generated test/render output
 /results/
+/artifacts/
+/failure.png
+node_modules/
