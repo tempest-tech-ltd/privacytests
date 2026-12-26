@@ -158,7 +158,7 @@ class DesktopBrowser {
   async _logRunningProcesses (when) {
     const name = this._processName;
     try {
-      const { stdout } = await execAsync(`pgrep -l ${name}`);
+      const { stdout } = await execAsync(`pgrep -l ${JSON.stringify(name)}`);
       const processes = stdout.trim().split('\n').filter(line => line.length > 0);
       console.log(`pgrep ${name} (${when}):`, processes.length ? processes : '(none)');
       return processes;
