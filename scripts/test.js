@@ -806,11 +806,18 @@ const readConfig = (commandLineData) => {
       config.categories.push(
         'dns', 'deviceFingerprint', 'screenFingerprint', 'settingsFingerprint');
     }
+    // The dns tests switch the system DNS servers, which needs macOS.
+    if (os.platform() !== 'darwin') {
+      config.categories = config.categories.filter(cat => cat !== 'dns');
+    }
   }
   if (config.skip) {
     for (const skipCategory of config.skip) {
       config.categories = config.categories.filter(cat => cat !== skipCategory);
     }
+  }
+  if (config.categories.includes('dns') && os.platform() !== 'darwin') {
+    throw new Error('The dns category requires a desktop browser on macOS.');
   }
   return config;
 };

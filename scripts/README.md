@@ -23,7 +23,7 @@ Only Chromium-based browsers work. Install `certutil` and `openssl`:
 sudo apt install libnss3-tools openssl
 ```
 
-Set `CI=1` for each run: the preview image of the results needs Chrome on a Mac. Skip the `dns` category.
+Set `CI=1` for each run: the preview image of the results needs Chrome on a Mac. The `dns` category needs macOS.
 
 ### iOS
 
