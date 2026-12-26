@@ -22,7 +22,7 @@ const linuxDefaultBrowserSettings = {
   epiphany: {
     command: '/snap/bin/epiphany',
     name: 'GNOME Web',
-    privateFlag: '--incognito-mode',
+    privateFlag: 'incognito-mode',
     basedOn: 'webkit'
   },
   firefox: {
@@ -93,13 +93,13 @@ class DesktopBrowser {
       flags.push(flag);
     }
     if (this._incognito) {
-      flags.push('--' + this._defaults.privacyFlags);
+      flags.push('--' + this._defaults.privateFlag);
     }
     if (this._tor) {
       flags.push('--' + this._defaults.torFlag);
     }
     if (globalProxyUsageEnabled && this._defaults.basedOn === 'chromium') {
-      flags.push(`--proxy-server="http://127.0.0.1:${globalProxyPort}/"`);
+      flags.push(`--proxy-server=http://127.0.0.1:${globalProxyPort}`);
     }
     return { binary, flags };
   }
