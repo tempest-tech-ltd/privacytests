@@ -122,6 +122,10 @@ class DesktopBrowser {
   }
 
   async launch (clean = true) {
+    if (clean) {
+      fs.rmSync(this._profilePath, { recursive: true, force: true });
+      fs.mkdirSync(this._profilePath, { recursive: true });
+    }
     const { binary, flags } = this.command();
     const process = childProcess.execFile(binary, flags, { env: this.env() });
     this._pids.add(process.pid);
@@ -157,7 +161,7 @@ class DesktopBrowser {
 
   async restart () {
     await this.kill();
-    await this.launch();
+    await this.launch(false);
   }
 
   static async setGlobalProxyUsageEnabled (enabled, port = null) {
