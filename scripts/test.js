@@ -847,7 +847,11 @@ const cleanupAndShutdown = async (exitCode) => {
       if (originalDnsIps !== undefined) {
         await DesktopBrowser.setGlobalProxyUsageEnabled(false);
         const preferredNetworkService = systemNetworkSettings.getPreferredNetworkService();
-        systemNetworkSettings.setDNS(preferredNetworkService, originalDnsIps);
+        try {
+          systemNetworkSettings.setDNS(preferredNetworkService, originalDnsIps);
+        } catch (e) {
+          log(e);
+        }
         if (originalProxies !== undefined) {
           systemNetworkSettings.setProxies(preferredNetworkService, originalProxies);
         }
