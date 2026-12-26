@@ -81,6 +81,30 @@ const parseLanguagesOutput = (out) => {
     .filter(Boolean);
 };
 
+const autoTimezoneKey = '/Library/Preferences/com.apple.timezone.auto Active';
+
+// Network time and the automatic time zone, which setTimezone turns off.
+// autoTimezone is undefined when its key is absent.
+const getTimeAutomation = () => {
+  const networkTime = /:\s*On$/i.test(run('sudo systemsetup -getusingnetworktime').trim());
+  let autoTimezone;
+  try {
+    autoTimezone = run(`defaults read ${autoTimezoneKey}`).trim() === '1';
+  } catch (e) {
+    // Absent.
+  }
+  return { networkTime, autoTimezone };
+};
+
+const setTimeAutomation = ({ networkTime, autoTimezone }) => {
+  run(`sudo systemsetup -setusingnetworktime ${networkTime ? 'on' : 'off'}`);
+  if (autoTimezone === undefined) {
+    run(`sudo defaults delete ${autoTimezoneKey} 2>/dev/null || true`);
+  } else {
+    run(`sudo defaults write ${autoTimezoneKey} -bool ${autoTimezone}`);
+  }
+};
+
 const getLanguages = () => {
   try {
     return parseLanguagesOutput(run('defaults read -g AppleLanguages'));
@@ -412,6 +436,8 @@ const setTestFontInstalled = (installed) => {
 module.exports = {
   getTimezone,
   setTimezone,
+  getTimeAutomation,
+  setTimeAutomation,
   getLanguages,
   setLanguages,
   getReducedMotion,

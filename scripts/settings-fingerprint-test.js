@@ -89,6 +89,7 @@ const saveOriginalSettings = () => {
   }
   originalSettings = {
     timezone: systemSettings.getTimezone(),
+    timeAutomation: systemSettings.getTimeAutomation(),
     keyboardLayout: systemSettings.getKeyboardLayout(),
     testFontInstalled: systemSettings.getTestFontInstalled(),
     dockOrientation: systemSettings.getDockOrientation(),
@@ -110,6 +111,11 @@ const restoreOriginalSettings = () => {
   try {
     log('settings fingerprinting: restoring', originalSettings);
     systemSettings.setTimezone(originalSettings.timezone);
+    try {
+      systemSettings.setTimeAutomation(originalSettings.timeAutomation);
+    } catch (e) {
+      log('settings fingerprinting: failed to restore time automation', e);
+    }
     if (originalSettings.keyboardLayout) {
       systemSettings.setKeyboardLayout(originalSettings.keyboardLayout);
     }
