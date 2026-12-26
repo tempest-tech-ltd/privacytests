@@ -37,7 +37,7 @@ const fileExists = async (path) => {
 
 const createDB = async (path) => {
   await mkdir(path, { recursive: true });
-  execSyncExplicit(`${cmd('certutil')} -N -d sql:${path} --empty-password`);
+  execSyncExplicit(`${cmd('certutil')} -N -d sql:"${path}" --empty-password`);
 };
 
 const addCertificateToDB = async (dbPath, certPath) => {
