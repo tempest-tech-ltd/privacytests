@@ -906,8 +906,12 @@ const main = async () => {
       await DesktopBrowser.setGlobalProxyUsageEnabled(false);
       const preferredNetworkService = systemNetworkSettings.getPreferredNetworkService();
       originalDnsIps = systemNetworkSettings.getDNS(preferredNetworkService);
-      saveOriginalScreenSize();
-      saveOriginalSettings();
+      if (config.categories.includes('screenFingerprint')) {
+        saveOriginalScreenSize();
+      }
+      if (config.categories.includes('settingsFingerprint')) {
+        saveOriginalSettings();
+      }
       const activeVpnCount = await DesktopBrowser.countActiveVpns();
       if (activeVpnCount > 0) {
         console.log(`VPNs detected: ${activeVpnCount}. Please disable all VPNs.`);
