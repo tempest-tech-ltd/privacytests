@@ -1,3 +1,5 @@
+const { extraBrowsers } = require('./utils');
+
 const macOSdefaultBrowserSettings = {
   brave: {
     name: 'Brave Browser',
@@ -142,7 +144,8 @@ const macOSdefaultBrowserSettings = {
       appcastUrl: 'https://update.vivaldi.com/update/1.0/snapshot/mac/appcast.xml',
       dmgUrlTemplate: 'https://downloads.vivaldi.com/snapshot/Vivaldi.{version}.universal.dmg'
     }
-  }
+  },
+  ...extraBrowsers
 };
 
 const defaultAppDirectory = '/Applications';

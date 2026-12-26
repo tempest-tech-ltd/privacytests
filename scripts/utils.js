@@ -72,7 +72,12 @@ const readYAMLFile = (file) => {
   return YAML.parse(fileContents);
 };
 
-const dataUriFromFile = filePath => datauri(path.join(__dirname, filePath)).content;
+const dataUriFromFile = filePath => datauri(path.resolve(__dirname, filePath)).content;
+
+// Browsers from the JSON file that EXTRA_BROWSERS names (see README.md).
+const extraBrowsers = process.env.EXTRA_BROWSERS
+  ? JSON.parse(fs.readFileSync(process.env.EXTRA_BROWSERS, 'utf8'))
+  : {};
 
 // Parse keys like "brave-nightly" into { browser: "brave", nightly: true }.
 const parseBrowserKey = (browserKey) => {
@@ -97,6 +102,7 @@ module.exports = {
   killProcessesWithPattern,
   readYAMLFile,
   dataUriFromFile,
+  extraBrowsers,
   parseBrowserKey,
   browserProfilePath
 };

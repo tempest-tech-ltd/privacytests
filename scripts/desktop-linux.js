@@ -1,5 +1,5 @@
 const fs = require('node:fs');
-const { killProcessAndDescendants, browserProfilePath } = require('./utils');
+const { killProcessAndDescendants, browserProfilePath, extraBrowsers } = require('./utils');
 const os = require('node:os');
 const path = require('node:path');
 const childProcess = require('node:child_process');
@@ -32,7 +32,8 @@ const linuxDefaultBrowserSettings = {
     nightlyName: 'Firefox Nightly',
     privateFlag: 'private-window',
     basedOn: 'firefox'
-  }
+  },
+  ...extraBrowsers
 };
 
 const windowsDefaultBrowserSettings = {

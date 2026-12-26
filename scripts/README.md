@@ -78,6 +78,24 @@ For example:
 
 writes results to `temp*`
 
+### Extra browsers
+
+To test a browser that the scripts do not list, describe it in a JSON file and set `EXTRA_BROWSERS` to the path of that file. Use absolute paths:
+
+```json
+{
+  "mybrowser": {
+    "name": "My Browser",
+    "command": "/opt/mybrowser/mybrowser",
+    "privateFlag": "incognito",
+    "basedOn": "chromium",
+    "icon": "/path/to/mybrowser.png"
+  }
+}
+```
+
+`node test --browser=mybrowser --categories=misc` then runs it. The fields are those of the browser lists in `desktop-constants.js` (macOS) and `desktop-linux.js`. macOS finds the app by its `name`, Linux runs `command`. `icon` is optional.
+
 ## Publishing the website
 
 The live site is the sibling repo [privacytests-website](https://github.com/privacytests/privacytests-website). Clone it next to `privacytests.org` (or set `WEBSITE_DIR`). Then:
