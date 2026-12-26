@@ -105,7 +105,8 @@ const parseGetterResult = raw => {
   const lines = raw.split('\n');
   const rawMap = {};
   for (const line of lines) {
-    const [key, val] = line.split(':').map(s => s.trim());
+    // Split at the first colon only: an IPv6 address has more.
+    const [key, val] = line.split(/:(.*)/).map(s => s.trim());
     if (key.length > 0) {
       rawMap[key] = val;
     }
