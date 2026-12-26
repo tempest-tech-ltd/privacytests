@@ -833,6 +833,7 @@ const allDesktopBrowserSpecs = (config) =>
 
 let cleanupRan = false;
 let originalDnsIps;
+let originalProxies;
 const cleanupAndShutdown = async (exitCode) => {
   if (!cleanupRan) {
     try {
@@ -847,6 +848,9 @@ const cleanupAndShutdown = async (exitCode) => {
         await DesktopBrowser.setGlobalProxyUsageEnabled(false);
         const preferredNetworkService = systemNetworkSettings.getPreferredNetworkService();
         systemNetworkSettings.setDNS(preferredNetworkService, originalDnsIps);
+        if (originalProxies !== undefined) {
+          systemNetworkSettings.setProxies(preferredNetworkService, originalProxies);
+        }
       }
       restoreOriginalScreenSize();
       restoreOriginalSettings();
@@ -926,6 +930,12 @@ const main = async () => {
     if (config.versions || config.version) {
       await showVersions(config);
       return;
+    }
+    if (!config.android && !config.ios) {
+      const preferredNetworkService = systemNetworkSettings.getPreferredNetworkService();
+      originalProxies = systemNetworkSettings.getWebProxies(preferredNetworkService);
+      systemNetworkSettings.setProxies(preferredNetworkService,
+        { web: { enabled: false }, secureweb: { enabled: false } });
     }
     const browserSpec = configToBrowserSpec(config);
     log('Browser to run:', browserSpec);

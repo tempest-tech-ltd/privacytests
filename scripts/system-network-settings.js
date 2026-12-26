@@ -140,6 +140,20 @@ const getProxies = (networkService) => {
   return result;
 };
 
+// The proxies that setGlobalProxyUsageEnabled in desktop.js changes.
+const getWebProxies = (networkService) => {
+  const result = {};
+  for (const type of ['web', 'secureweb']) {
+    const { enabled, domain, port, authenticated } = getProxy(networkService, type);
+    if (authenticated) {
+      // networksetup does not show the password, so it could not be restored.
+      throw new Error(`The ${type} proxy uses authentication. Please turn it off.`);
+    }
+    result[type] = { enabled, domain, port };
+  }
+  return result;
+};
+
 const runTests = () => {
   const networkService = getPreferredNetworkService();
   console.log(networkService);
@@ -163,6 +177,7 @@ if (require.main === module) {
 module.exports = {
   setProxies,
   getProxies,
+  getWebProxies,
   getNetworkServices,
   getPreferredNetworkService,
   setDNS,
