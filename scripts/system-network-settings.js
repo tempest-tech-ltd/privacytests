@@ -174,6 +174,16 @@ if (require.main === module) {
   runTests();
 }
 
+// networksetup exists only on macOS. desktop-linux.js passes the proxy to the
+// browser as a flag.
+const noNetworkSettings = {
+  setProxies: () => {},
+  getWebProxies: () => ({}),
+  getPreferredNetworkService: () => null,
+  setDNS: () => {},
+  getDNS: () => []
+};
+
 module.exports = {
   setProxies,
   getProxies,
@@ -181,5 +191,6 @@ module.exports = {
   getNetworkServices,
   getPreferredNetworkService,
   setDNS,
-  getDNS
+  getDNS,
+  ...(process.platform === 'darwin' ? {} : noNetworkSettings)
 };

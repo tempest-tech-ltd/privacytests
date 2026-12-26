@@ -58,6 +58,8 @@ const standardFlags = {
   chromium: {
     profile: '--user-data-dir=',
     other: [
+      '--no-sandbox',
+      '--disable-dev-shm-usage',
       '--no-first-run',
       '--no-default-browser-check'
     ]
@@ -175,6 +177,10 @@ class DesktopBrowser {
       globalProxyUsageEnabled = enabled;
       globalProxyPort = port;
     }
+  }
+
+  static async countActiveVpns () {
+    return 0;
   }
 }
 

@@ -4,7 +4,7 @@ This directory includes scripts to run browser privacy tests (fingerprinting res
 
 ## Set up
 
-PrivacyTests can run tests on browser on Mac, iOS and Android. Depending on the platform, you will need to install a few things. (Linux and Windows are not currently supported.)
+PrivacyTests can run tests on browser on Mac, iOS and Android. Depending on the platform, you will need to install a few things. (Windows is not currently supported.)
 
 ### On Mac
 
@@ -14,6 +14,16 @@ mkcert -install
 ```
 
 You may need to set Settings > Privacy & Security > Full Disk Access > Terminal > (enabled)
+
+### On Linux
+
+Only Chromium-based browsers work. Install `certutil` and `openssl`:
+
+```
+sudo apt install libnss3-tools openssl
+```
+
+Set `CI=1` for each run: the preview image of the results needs Chrome on a Mac. Skip the `dns` category.
 
 ### iOS
 
