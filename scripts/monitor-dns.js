@@ -19,6 +19,8 @@ const setupServer = () => {
     client.on('close', (e) => {
       clients.delete(client);
     });
+    // A client that exits with unread data resets the connection.
+    client.on('error', () => {});
     clients.add(client);
   });
   unixServer.listen(LISTENING_PORT);
